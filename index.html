@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transit Digital Twin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Transit Digital Twin</h1>
+    <p>Urban traffic and transit simulation with adaptive signals and throughput analytics.</p>
+  </header>
+
+  <main>
+    <section class="panel sim">
+      <h2>City Grid Simulation</h2>
+      <canvas id="city" width="860" height="460"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Control Center</h2>
+      <label>Vehicle spawn rate
+        <input id="spawn" type="range" min="1" max="100" value="42" />
+      </label>
+      <label>Signal cycle (s)
+        <input id="cycle" type="range" min="4" max="20" value="9" />
+      </label>
+      <label>Bus lane priority
+        <input id="priority" type="range" min="0" max="100" value="58" />
+      </label>
+      <div class="actions">
+        <button id="toggle">Pause</button>
+        <button id="incident">Inject Incident</button>
+        <button id="clear">Clear Incident</button>
+      </div>
+      <article class="stats">
+        <p>Vehicles on map: <strong id="vehCount">0</strong></p>
+        <p>Avg speed: <strong id="avgSpeed">0</strong></p>
+        <p>Throughput/min: <strong id="throughput">0</strong></p>
+      </article>
+      <p id="signalStatus" class="signal"></p>
+    </section>
+
+    <section class="panel logs">
+      <h2>Operations Log</h2>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
